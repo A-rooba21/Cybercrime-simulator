@@ -27,21 +27,21 @@ export function registerEvidence(text: string): { records: Evidence[]; errors: s
   const records: Evidence[] = [];
   const errors: string[] = [];
   const seen = new Set<string>();
-  text.split(/\r?\n/).forEach((raw, i) => {
+  text.split(/\r?\n/).forEach((raw, i): void => {
     const line = raw.trim();
     if (!line) return;
     const f = line.split(",").map((s) => s.trim());
-    if (f.length < 6) return errors.push(`Line ${i + 1}: expected 6 fields, found ${f.length}`);
+    if (f.length < 6) { errors.push(`Line ${i + 1}: expected 6 fields, found ${f.length}`); return; }
     let [id, time, type, account, device, ...rest] = f as string[];
     const desc = rest.join(",");
-    if (!time || !type || !account || !device || !desc) return errors.push(`Line ${i + 1}: a required field is empty`);
-    if (!TIME.test(time)) return errors.push(`Line ${i + 1}: invalid time "${time}" (use HH:MM:SS)`);
+    if (!time || !type || !account || !device || !desc) { errors.push(`Line ${i + 1}: a required field is empty`); return; }
+    if (!TIME.test(time)) { errors.push(`Line ${i + 1}: invalid time "${time}" (use HH:MM:SS)`); return; }
     if (!id) {
       let n = records.length + 1;
       while (seen.has(`EV${String(n).padStart(3, "0")}`)) n++;
       id = `EV${String(n).padStart(3, "0")}`;
     }
-    if (seen.has(id)) return errors.push(`Line ${i + 1}: duplicate evidence ID ${id}`);
+    if (seen.has(id)) { errors.push(`Line ${i + 1}: duplicate evidence ID ${id}`); return; }
     seen.add(id);
     const rec: Evidence = { id, time, type, account, device, desc };
     rec.baseline = checksum(rec);
