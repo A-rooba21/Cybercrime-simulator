@@ -30,7 +30,12 @@
  */
 
 @theme inline {
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --shadow-panel:
+    0 1px 2px color-mix(in oklab, var(--foreground) 4%, transparent),
+    0 8px 24px color-mix(in oklab, var(--foreground) 3%, transparent);
+  --shadow-glow: 0 6px 18px color-mix(in oklab, var(--primary) 18%, transparent);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -74,26 +79,26 @@
 }
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(0.16 0.02 160);
-  --foreground: oklch(0.92 0.03 150);
-  --card: oklch(0.2 0.025 160);
-  --card-foreground: oklch(0.92 0.03 150);
-  --popover: oklch(0.2 0.025 160);
-  --popover-foreground: oklch(0.92 0.03 150);
-  --primary: oklch(0.82 0.2 150);
-  --primary-foreground: oklch(0.16 0.02 160);
-  --secondary: oklch(0.25 0.03 160);
-  --secondary-foreground: oklch(0.92 0.03 150);
-  --muted: oklch(0.25 0.03 160);
-  --muted-foreground: oklch(0.65 0.04 155);
-  --accent: oklch(0.25 0.03 160);
-  --accent-foreground: oklch(0.92 0.03 150);
-  --destructive: oklch(0.68 0.2 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.32 0.04 160);
-  --input: oklch(0.32 0.04 160);
-  --ring: oklch(0.82 0.2 150);
+  --radius: 0.65rem;
+  --background: oklch(0.978 0.006 240);
+  --foreground: oklch(0.255 0.045 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.255 0.045 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.255 0.045 250);
+  --primary: oklch(0.43 0.095 245);
+  --primary-foreground: oklch(0.985 0.005 240);
+  --secondary: oklch(0.95 0.014 240);
+  --secondary-foreground: oklch(0.34 0.05 245);
+  --muted: oklch(0.955 0.012 240);
+  --muted-foreground: oklch(0.52 0.028 250);
+  --accent: oklch(0.925 0.035 180);
+  --accent-foreground: oklch(0.38 0.075 190);
+  --destructive: oklch(0.57 0.2 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.9 0.015 245);
+  --input: oklch(0.865 0.02 245);
+  --ring: oklch(0.62 0.11 185);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -150,8 +155,77 @@
     border-color: var(--color-border);
   }
 
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  label:has(input[type="file"]) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 18%, transparent);
+    color: var(--foreground);
+  }
+}
+
+.app-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--primary) 2.5%, transparent) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--primary) 2.5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+}
+
+.workspace-enter {
+  animation: workspace-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.status-pulse {
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes workspace-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 24%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

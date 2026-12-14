@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -85,7 +86,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Digital forensics case reconstruction on fictional data" },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Cybercrime Scene Simulator" },
-      { property: "og:description", content: "Digital forensics case reconstruction on fictional data" },
+      {
+        property: "og:description",
+        content: "Digital forensics case reconstruction on fictional data",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -95,7 +99,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -126,6 +133,18 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <Toaster
+        position="bottom-right"
+        toastOptions={{
+          classNames: {
+            toast: "!border-border !bg-card !font-sans !text-card-foreground !shadow-panel",
+            title: "!text-card-foreground",
+            description: "!text-muted-foreground",
+            actionButton: "!bg-primary !text-primary-foreground",
+            cancelButton: "!bg-muted !text-muted-foreground",
+          },
+        }}
+      />
     </QueryClientProvider>
   );
 }
