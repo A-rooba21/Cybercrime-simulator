@@ -343,7 +343,7 @@ function Index() {
                   />
                   <span className="flex-1">{item.short}</span>
                   <span
-                    className={`font-mono text-[10px] ${active ? "text-primary/70" : "text-muted-foreground/50"}`}
+                    className={`font-mono text-[10px] ${active ? "text-primary/80" : "text-muted-foreground/80"}`}
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
