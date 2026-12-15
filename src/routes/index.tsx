@@ -127,7 +127,160 @@ const primaryButton =
 const secondaryButton =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-secondary/60 px-4 py-2.5 text-sm font-medium text-secondary-foreground transition hover:border-primary/40 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
+const TEAM = [
+  { name: "Saba Hameed", registration: "2603579" },
+  { name: "Arooba Gul", registration: "2603627" },
+  { name: "Maryam Sagheer", registration: "2603654" },
+];
+
+function StartScreen({ onEnter }: { onEnter: () => void }) {
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-background font-sans text-foreground">
+      <div className="app-grid pointer-events-none absolute inset-0" />
+      <div className="pointer-events-none absolute -top-48 left-1/2 h-[460px] w-[880px] -translate-x-1/2 rounded-full bg-primary/12 blur-[130px]" />
+      <div className="scanline pointer-events-none absolute inset-x-0 top-0 h-px bg-primary/35" />
+
+      <div className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-6 py-8 lg:px-10">
+        <header className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-glow">
+              <ShieldCheck className="h-5 w-5" strokeWidth={2.2} />
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold tracking-tight">Cybercrime Scene Simulator</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">
+                Digital Forensics Workspace
+              </p>
+            </div>
+          </div>
+          <span className="hidden rounded-full border border-border bg-card/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:inline-flex">
+            CS-111 · Fall 2026
+          </span>
+        </header>
+
+        <main className="flex flex-1 flex-col justify-center gap-12 py-14 lg:flex-row lg:items-center lg:gap-16">
+          <div className="max-w-xl">
+            <p className="start-fade inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.07] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+              <Fingerprint className="h-3 w-3" />
+              Air University Islamabad · Cyber Security
+            </p>
+            <h1
+              className="start-fade mt-6 text-5xl font-extrabold leading-[1.04] tracking-tight sm:text-6xl"
+              style={{ animationDelay: "90ms" }}
+            >
+              Cybercrime Scene
+              <span className="block text-primary">Simulator</span>
+            </h1>
+            <p
+              className="start-fade mt-3 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground"
+              style={{ animationDelay: "150ms" }}
+            >
+              Digital Forensics Case Reconstruction
+            </p>
+            <p
+              className="start-fade mt-6 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base"
+              style={{ animationDelay: "210ms" }}
+            >
+              Register fictional digital evidence, verify its integrity, follow every custody
+              action, and rebuild the incident timeline — all inside one clean forensic workspace.
+            </p>
+            <div
+              className="start-fade mt-8 flex flex-wrap items-center gap-3"
+              style={{ animationDelay: "280ms" }}
+            >
+              <button onClick={onEnter} className={primaryButton}>
+                Enter Workspace
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <a href="#team" className={secondaryButton}>
+                Meet the team
+              </a>
+            </div>
+          </div>
+
+          <div className="start-fade w-full max-w-md" style={{ animationDelay: "340ms" }}>
+            <div className={`${panel} overflow-hidden`}>
+              <div className="flex items-center gap-2 border-b border-border/70 px-4 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-chart-5/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-primary/70" />
+                <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  case_console
+                </span>
+              </div>
+              <div className="space-y-2 px-4 py-4 font-mono text-[11px] leading-5">
+                <p className="text-muted-foreground">$ load case CASE-014</p>
+                <p className="text-primary">✓ case opened · Possible Unauthorised Data Access</p>
+                <p className="text-muted-foreground">$ register evidence.csv</p>
+                <p className="text-primary">✓ 5 records validated · EV001 – EV005</p>
+                <p className="text-muted-foreground">$ verify integrity</p>
+                <p className="text-primary">✓ checksums matched</p>
+                <p className="text-muted-foreground">
+                  $ build timeline
+                  <span className="cursor-blink ml-1 inline-block h-3 w-1.5 translate-y-0.5 bg-primary" />
+                </p>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <section
+          className="start-fade border-t border-border/70 pt-8"
+          style={{ animationDelay: "420ms" }}
+        >
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+            Eight forensic modules
+          </p>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {MENU.map(({ title, short, icon: Icon }) => (
+              <span
+                key={title}
+                className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-card/70 px-3 py-2 text-xs text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+              >
+                <Icon className="h-3.5 w-3.5 text-primary" />
+                {short}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <section id="team" className="start-fade mt-10" style={{ animationDelay: "480ms" }}>
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+            Project team
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {TEAM.map((member) => (
+              <div
+                key={member.registration}
+                className="rounded-xl border border-border/80 bg-card p-4 shadow-panel transition hover:border-primary/40"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                    <UserRound className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold">{member.name}</p>
+                    <p className="font-mono text-[11px] text-muted-foreground">
+                      Reg. {member.registration}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+          <span>CS-111 Programming Fundamentals · Fall 2026</span>
+          <span>Air University Islamabad</span>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
 function Index() {
+  const [started, setStarted] = useState(false);
   const [tab, setTab] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [casesText, setCasesText] = useState(SAMPLE_CASES);
@@ -258,6 +411,10 @@ function Index() {
     });
     toast.success("Sample investigation restored");
   };
+
+  if (!started) {
+    return <StartScreen onEnter={() => setStarted(true)} />;
+  }
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
